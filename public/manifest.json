@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Diffs Code View",
+  "version": "0.1.0",
+  "description": "Replace GitHub pull request diffs with the Diffs code view renderer.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://github.com/*/*/pull/*/files*",
+        "https://github.com/*/*/pull/*/changes*"
+      ],
+      "js": ["assets/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://github.com/*",
+    "https://patch-diff.githubusercontent.com/*"
+  ]
+}
